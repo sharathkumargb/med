@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1456a0">
+  <title>MediGuard | Medicine Expiry Reminder</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✚</span><span>MediGuard<small>Medicine safety, made simple</small></span></a>
+    <div class="top-actions">
+      <select id="languageSelect" aria-label="Language">
+        <option value="en">English</option><option value="kn">ಕನ್ನಡ</option>
+      </select>
+      <button id="notifyBtn" class="button button-outline" type="button">Enable alerts</button>
+      <button id="logoutBtn" class="button button-outline hidden" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="auth-layout">
+      <div class="hero">
+        <p class="eyebrow">SMART MEDICINE TRACKING</p>
+        <h1>Know what you have.<br><span>Never miss an expiry.</span></h1>
+        <p>Keep medicine records organized and see which items are approaching their expiry date.</p>
+        <div class="hero-points"><span>✓ Personal medicine records</span><span>✓ Expiry status at a glance</span><span>✓ English and Kannada interface</span></div>
+      </div>
+      <div class="panel auth-card">
+        <div class="tabs"><button class="tab active" id="loginTab" type="button">Login</button><button class="tab" id="registerTab" type="button">Create account</button></div>
+        <form id="authForm">
+          <label id="nameLabel" class="hidden">Full name<input id="fullName" autocomplete="name"></label>
+          <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></label>
+          <button id="authSubmit" class="button button-primary full" type="submit">Login</button>
+          <p id="authMessage" class="message" role="status"></p>
+        </form>
+        <p class="muted tiny">Your account and medicine records are stored using your Firebase project. Use your own trusted device and sign out on shared devices.</p>
+      </div>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div class="welcome-row"><div><p class="eyebrow">YOUR MEDICINE SPACE</p><h1 id="welcomeTitle">Medicine dashboard</h1><p class="muted">Records are private to your signed-in account.</p></div><span id="userEmail" class="user-chip"></span></div>
+      <div class="stats">
+        <article class="stat-card"><span>Total medicines</span><strong id="totalCount">0</strong></article>
+        <article class="stat-card"><span>Expiring in 30 days</span><strong id="soonCount">0</strong></article>
+        <article class="stat-card"><span>Expired</span><strong id="expiredCount">0</strong></article>
+        <article class="stat-card"><span>Currently safe</span><strong id="safeCount">0</strong></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">MEDICINE INVENTORY</p><h2 id="inventoryTitle">Your medicines</h2></div><button id="exportBtn" class="button button-outline" type="button">Export CSV</button></div>
+          <div class="toolbar"><input id="searchInput" type="search" placeholder="Search medicine name or batch"><select id="statusFilter"><option value="all">All statuses</option><option value="expired">Expired</option><option value="soon">Expiring soon</option><option value="safe">Safe</option></select></div>
+          <div id="medicineList" class="medicine-list"><div class="empty-state">Sign in to view your medicine records.</div></div>
+        </section>
+
+        <aside class="panel add-panel">
+          <p class="eyebrow">ADD A RECORD</p><h2 id="addTitle">Add medicine</h2>
+          <form id="medicineForm">
+            <label>Medicine name<input id="medicineName" required maxlength="100" placeholder="e.g. Paracetamol"></label>
+            <label>Batch number <span class="optional">(optional)</span><input id="batchNumber" maxlength="60" placeholder="Batch / lot"></label>
+            <div class="two-col"><label>Quantity<input id="quantity" type="number" min="0" step="1" value="1" required></label><label>Expiry date<input id="expiryDate" type="date" required></label></div>
+            <label>Notes <span class="optional">(optional)</span><textarea id="notes" rows="3" maxlength="500" placeholder="Storage or other notes"></textarea></label>
+            <button class="button button-primary full" id="saveMedicineBtn" type="submit">Save medicine</button>
+            <button class="button button-ghost full hidden" id="cancelEditBtn" type="button">Cancel edit</button>
+            <p id="medicineMessage" class="message" role="status"></p>
+          </form>
+        </aside>
+      </div>
+      <div class="notice"><strong>Medicine safety:</strong> Do not use a medicine after its expiry date. This tool tracks dates only; it does not verify medicine authenticity, storage condition, or whether a medicine is suitable for a person. Ask a pharmacist about safe disposal.</div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> MediGuard · A student societal-project prototype</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
